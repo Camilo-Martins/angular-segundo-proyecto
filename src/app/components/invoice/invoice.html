@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="card my-3">
+    <div class="card-header">
+      <h2>Ejemplo factura</h2>
+    </div>
+    <div class="card-body">
+      <app-invoice-view [id]="invoice.id" name="invoice.name"></app-invoice-view>
+
+      <div class="row my-3">
+        <div class="col">
+          <app-client-view
+            [name]="invoice.client.name"
+            [lastname]="invoice.client.lastname"
+            [country]="invoice.client.address.country"
+            [city]="invoice.client.address.city"
+          ></app-client-view>
+        </div>
+
+        <div class="col">
+          <app-company-view [name]="invoice.company.name"></app-company-view>
+        </div>
+      </div>
+
+      <div>
+        <app-list-items
+          [items]="invoice.items"
+          (removeEmiter)="removeItem($event)"
+        ></app-list-items>
+      </div>
+      <div>
+        <app-total [total]="invoice.total" />
+      </div>
+      <div>
+        <app-form-item (addEventEmitter)="addItem($event)" />
+      </div>
+    </div>
+  </div>
+</div>

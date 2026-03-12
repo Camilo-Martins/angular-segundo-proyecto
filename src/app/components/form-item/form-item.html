@@ -1,0 +1,60 @@
+<form class="w-50" (ngSubmit)="onSubmit(itemForm)" #itemForm="ngForm">
+  <input
+    name="name"
+    type="text"
+    placeholder="nombre"
+    class="form-control m-3"
+    required
+    minlength="5"
+    [(ngModel)]="item.name"
+    #product="ngModel"
+  />
+  @if ((product.invalid && product.dirty) || product.touched) {
+    @if (product.errors!['required']) {
+      <div class="text-danger">Nombre es requerido</div>
+    }
+    @if (product.errors!['minLength']) {
+      <div class="text-danger">Nombre debe tener al menos 5 caracteres</div>
+    }
+  }
+  <input
+    name="price"
+    type="number"
+    placeholder="precio"
+    class="form-control m-3"
+    [(ngModel)]="item.price"
+    required
+    min="1"
+    #price="ngModel"
+  />
+
+  @if ((price.invalid && price.dirty) || price.touched) {
+    @if (price.errors!['required']) {
+      <div class="text-danger">Nombre es requerido</div>
+    }
+    @if (price.errors!['min']) {
+      <div class="text-danger">Nombre debe tener al menos 5 caracteres</div>
+    }
+  }
+  <input
+    name="quantity"
+    type="number"
+    placeholder="cantidad"
+    class="form-control m-3"
+    [(ngModel)]="item.quantity"
+    required
+    min="1"
+    #quantity="ngModel"
+  />
+  @if ((quantity.invalid && quantity.dirty) || quantity.touched) {
+    @if (quantity.errors!['required']) {
+      <div class="text-danger">Nombre es requerido</div>
+    }
+    @if (quantity.errors!['min']) {
+      <div class="text-danger">Nombre debe tener al menos 5 caracteres</div>
+    }
+  }
+  <button (click)="addItem()" [disabled]="itemForm.invalid" class="btn btn-primary mt-2">
+    Agregar
+  </button>
+</form>
